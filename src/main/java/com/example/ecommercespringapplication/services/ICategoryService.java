@@ -1,6 +1,5 @@
-package com.example.ecommercespringapplication.Service;
+package com.example.ecommercespringapplication.services;
 import com.example.ecommercespringapplication.dto.CategoryDTO;
-import com.example.ecommercespringapplication.dto.ProductDTO;
 
 import java.util.List;
 import java.io.IOException;

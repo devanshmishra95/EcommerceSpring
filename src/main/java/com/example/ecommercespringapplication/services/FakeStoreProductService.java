@@ -1,4 +1,4 @@
-package com.example.ecommercespringapplication.Service;
+package com.example.ecommercespringapplication.services;
 
 import com.example.ecommercespringapplication.dto.ProductDTO;
 import com.example.ecommercespringapplication.dto.ProductWithCategoryDTO;
@@ -19,7 +19,7 @@ public class FakeStoreProductService implements IProductService {
  public ProductDTO createProduct(ProductDTO dto){
         return null;
  }
-    ProductWithCategoryDTO getProductWithCategoryById(Long id) throws Exception{
+   public ProductWithCategoryDTO getProductWithCategoryById(Long id) throws Exception{
         return null;
     }
 

@@ -1,8 +1,6 @@
 package com.example.ecommercespringapplication.CategoryController;
-import com.example.ecommercespringapplication.Service.FakeStoreCategoryService;
-import com.example.ecommercespringapplication.Service.ICategoryService;
+import com.example.ecommercespringapplication.services.ICategoryService;
 import com.example.ecommercespringapplication.dto.CategoryDTO;
-import com.example.ecommercespringapplication.dto.ProductDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

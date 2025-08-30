@@ -51,7 +51,7 @@ public class ProductMapper {//in this we contain two mapper entities se dto or d
                 .brand(product.getBrand())
                 .categoryId(product.getCategory().getId())//ye hamne apni entity se fetch karliya category bala part product bali entity se
                 .popular(product.isPopular())
-                .category(CategoryMapper.todto(product.getCategory()))//kyoki hamme product ke saath category bhi chahiye isliye aesa kiya
+                .category(CategoryMapper.toDTO(product.getCategory()))//kyoki hamme product ke saath category bhi chahiye isliye aesa kiya
 
                 .build();
     }

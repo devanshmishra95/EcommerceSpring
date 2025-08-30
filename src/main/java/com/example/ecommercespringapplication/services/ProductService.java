@@ -1,4 +1,4 @@
-package com.example.ecommercespringapplication.Service;
+package com.example.ecommercespringapplication.services;
 
 import com.example.ecommercespringapplication.dto.ProductDTO;
 import com.example.ecommercespringapplication.dto.ProductWithCategoryDTO;
@@ -11,14 +11,17 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class ProductService implements IProductService {
+
     private final ProductRepository repo;
     private final CategoryRepository categoryRepository ;
+
     public ProductService(ProductRepository repo,CategoryRepository categoryRepository) {//isme ham repository layer lenge
         this.repo = repo;
         this.categoryRepository = categoryRepository;
     }
+
     @Override
- public    ProductDTO getProductById(Long id) throws Exception{
+     public ProductDTO getProductById(Long id) throws Exception{
         return repo.findById(id)
         //now when you get the response from the repository layer now for the service layer to basically understanded
         //and pass it forward it needs to be dto not a entity but repository layer give the entity now you are going
@@ -26,6 +29,7 @@ public class ProductService implements IProductService {
                 .map(ProductMapper::todto)//iski help se jo bhi response repository layer dengi usse dto me convert kar denga or jab ham map used karenge to ham directly likh sakte h nahi to hamme parameter pass karne honge
         .orElseThrow(() -> new Exception("Product not found"));//jab koi id nahi milenga
     }
+
     @Override
    public ProductDTO createProduct(ProductDTO dto) throws Exception{
         Category category = categoryRepository.findById(dto.getCategoryId())
@@ -35,8 +39,10 @@ public class ProductService implements IProductService {
         return ProductMapper.todto(saved);//ye response back kar rhe ham jo ki firse dto me convert ho jayega
 
     }
+
+
     @Override
-    ProductWithCategoryDTO getProductWithCategoryById(Long id) throws Exception{
+   public  ProductWithCategoryDTO getProductWithCategoryById(Long id) throws Exception{
         Product product=repo.findById(id)
                 .orElseThrow(() -> new Exception("Product not found"));
         return ProductMapper.toProductWithCategoryDTO(product);

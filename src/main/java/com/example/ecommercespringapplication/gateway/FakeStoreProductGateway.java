@@ -11,10 +11,13 @@ import java.util.List;
 
 @Component
 public class FakeStoreProductGateway implements IProductGateway {
+
     private final FakeStoreProductApi fakeStoreProductApi;
+
     public FakeStoreProductGateway(FakeStoreProductApi fakeStoreProductApi) {
         this.fakeStoreProductApi = fakeStoreProductApi;//constructor injection ke liye ham retrofit used karte h
     }
+
     @Override
   public   ProductDTO getProductById(Long id) throws Exception {
         FakeStoreProductResponseDTO response = this.fakeStoreProductApi.getFakeProduct(id).execute().body();
@@ -24,7 +27,7 @@ public class FakeStoreProductGateway implements IProductGateway {
 
         ProductDTO product = response.getProduct();
         CategoryDTO categoryDTO = CategoryDTO.builder()
-                .name(product.getCategory())
+                .name(product.getTitle())
                 .build();
       return product;
 
